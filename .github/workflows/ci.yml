@@ -31,7 +31,14 @@ jobs:
       - run: npx next typegen
       - run: npx tsc --noEmit
       - run: npm run lint
-      # Build a small SQLite serving fixture (stdlib python3, no pip) so summary-parity.test.ts runs on every build.
+      # Build a small SQLite serving fixture so summary-parity.test.ts runs on every build.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12" # Dockerfile.refresh's PYTHON_IMAGE: bump them together
+          cache: pip
+      - name: Install scraper dependencies for parity fixture
+        working-directory: .
+        run: pip install -r requirements.txt
       - name: Build SQLite parity fixture
         working-directory: .
         run: python3 -m scraper.tests.parity_fixture /tmp/parity-meta

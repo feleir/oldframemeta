@@ -131,7 +131,7 @@ META_DIR=../data/meta npm start              # http://localhost:3000
 Binary database snapshots (`snapshots/*.sqlite.gz`, `snapshots/*.sql.gz`) are no longer committed in git
 for privacy and repository size. For local development and testing, you have two options:
 
-1. **Quick local serving fixture** (zero network, stdlib Python 3):
+1. **Quick local serving fixture** (zero network; install `requirements.txt` first):
 
 ```bash
 python3 -m scraper.tests.parity_fixture /tmp/parity-meta
