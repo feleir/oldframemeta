@@ -1,0 +1,6 @@
+# Player names to redact from published serving databases on request (see /privacy).
+# Store SHA-256 hex digests of `name.strip().lower()` so adding a redaction in a public repository
+# never publishes the real name being removed:
+#   python3 -c "import hashlib; print(hashlib.sha256('player name'.strip().lower().encode()).hexdigest())"
+# Leave `replacement` empty to clear to NULL, or set a preferred alias. Lines starting with '#' are comments.
+player_sha256,replacement

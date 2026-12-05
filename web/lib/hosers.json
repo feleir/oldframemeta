@@ -1,0 +1,18 @@
+{
+  "blue": { "label": "Blue hate", "cards": ["Pyroblast", "Red Elemental Blast", "Boil", "Choke"] },
+  "red": { "label": "Red hate", "cards": ["Hydroblast", "Blue Elemental Blast", "Circle of Protection: Red", "Warmth"] },
+  "white": { "label": "White hate", "cards": ["Anarchy", "Gloom", "Flashfires"] },
+  "black": { "label": "Black hate", "cards": ["Light of Day", "Lifeforce", "Circle of Protection: Black"] },
+  "green": { "label": "Green hate", "cards": ["Perish", "Deathgrip", "Hibernation"] },
+  "artifacts": {
+    "label": "Artifact removal",
+    "cards": ["Naturalize", "Disenchant", "Seal of Cleansing", "Uktabi Orangutan", "Crumble", "Aura of Silence", "Shatter", "Overload", "Rack and Ruin"]
+  },
+  "enchantments": {
+    "label": "Enchantment removal",
+    "cards": ["Naturalize", "Disenchant", "Seal of Cleansing", "Ray of Revelation", "Tranquil Domain", "Aura of Silence", "Tranquility"]
+  },
+  "graveyard": { "label": "Graveyard hate", "cards": ["Tormod's Crypt", "Phyrexian Furnace", "Planar Void", "Withered Wretch", "Haunting Echoes", "Coffin Purge"] },
+  "creatures": { "label": "Creature sweepers", "cards": ["Pyroclasm", "Pyrokinesis", "Engineered Plague", "Powder Keg", "Earthquake", "Wrath of God", "Simoon", "Massacre"] },
+  "nonbasic": { "label": "Non-basic land hate", "cards": ["Wasteland", "Strip Mine", "Back to Basics", "Price of Progress", "Tsabo's Web", "Blood Moon"] }
+}

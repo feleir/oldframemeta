@@ -1,0 +1,6 @@
+# Ban list changes, for markers on the site's charts. date = announcement date.
+# Add a row for every change; cards must match Scryfall names exactly. The current list itself comes from
+# premodernmagic.com (python -m scraper banlist, which names a newly banned card that needs its row here);
+# the dates are in the format's "Ban List Update" blog posts, which the list page does not link to.
+card,change,date,source
+Parallax Tide,banned,2026-01-18,https://premodernmagic.com/blog/ban-list-update-2026/

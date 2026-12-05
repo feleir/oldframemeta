@@ -1,0 +1,139 @@
+source,label,archetype
+# Source labels that differ from the canonical name. Matching ignores case, accents,
+# spaces and punctuation, so "GAT", "Gat" and "G.A.T." are one label.
+# source "*" applies to every source. Canonical names always match themselves.
+tcdecks,Enchantress Aggro,Enchantress
+tcdecks,Tireless Tribe,Madness Tribe
+tcdecks,Mono Blue Control,Mono Blue
+mtgtop8,3xe-enchantress,Enchantress
+mtgtop8,Aggro Enchantress,Enchantress
+mtgtop8,Oath Enchantress,Enchantress
+mtgtop8,Sligh (RDW),Burn
+mtgtop8,Sligh,Burn
+mtgtop8,Slight,Burn
+mtgtop8,Mid Red,Burn
+mtgtop8,Replenish,Parallax Replenish
+mtgtop8,Uw Replenish,Parallax Replenish
+mtgtop8,Re: Plenish,Parallax Replenish
+mtgtop8,Moneyball Black,Mono Black
+mtgtop8,Moneyball,Mono Black
+mtgtop8,Moneyball Aggro,Mono Black
+mtgtop8,Mono Black Aggro,Mono Black
+mtgtop8,Pox Aggro - Beef Burger,Mono Black
+mtgtop8,Mono Black Negator Control,Mono Black Control
+mtgtop8,The Rack,Pit Rack
+mtgtop8,Mono Black Rack,Pit Rack
+mtgtop8,Pox Pit Rack,Pit Rack
+mtgtop8,Pit Pox,Pit Rack
+mtgtop8,BW Rack,Pit Rack
+mtgtop8,Aggro Pox,Pox
+mtgtop8,Black Clerics,Clerics
+mtgtop8,BR Clerics,Clerics
+mtgtop8,Tower Clerics,Clerics
+mtgtop8,Hfeb,Full English Breakfast
+mtgtop8,Full English Opposition,Survival Tradewind
+mtgtop8,GAT,Gro-A-Tog
+mtgtop8,Grow,Gro-A-Tog
+mtgtop8,4cc Gush,Psychatog
+mtgtop8,Uw Tog,Psychatog
+mtgtop8,Ub Tog,Psychatog
+mtgtop8,Landstill (UW Control),Landstill
+mtgtop8,Uw Standstill,Landstill
+mtgtop8,Uw Landstill,Landstill
+mtgtop8,Uw Control,UW Control
+mtgtop8,U/w Control,UW Control
+mtgtop8,UW Tsabo Control,UW Control
+mtgtop8,The Solution (UWx),The Solution
+mtgtop8,The Solution (UWr),The Solution
+mtgtop8,The Dromar Solution,UWB Control
+mtgtop8,4c Blessing Control,4c Control
+mtgtop8,Prismatic Spirit Control - Gaea's Blessing,UWG Control
+mtgtop8,Mono White Control,White Control
+mtgtop8,WWu,White Weenie
+mtgtop8,Meddling Weenie,White Weenie
+mtgtop8,Oath of Druids,Oath
+mtgtop8,Treva Oath,Oath
+mtgtop8,Stasis Oath,Stasis
+mtgtop8,Oath Burn,Pyrostatic Oath
+mtgtop8,Ponza Oath,Oath Ponza
+mtgtop8,Selesnya Oath Ponza,Oath Ponza
+mtgtop8,Gw Oath Ponza,Oath Ponza
+mtgtop8,Ponza Red,Ponza
+mtgtop8,RG Ponza,Ponza
+mtgtop8,TerraDreams,Terrageddon
+mtgtop8,Terraggedon,Terrageddon
+mtgtop8,Terrageddon Eg,Terrageddon
+mtgtop8,Naya Terrageddon,Terrageddon
+mtgtop8,Tempting Darigaaz,Broccoli Soup
+mtgtop8,Tinker Fling,Devourer Combo
+mtgtop8,Welder Tinker,MUD
+mtgtop8,Mono U Tinker,MUD
+mtgtop8,Welder Stax,Welder Control
+mtgtop8,Welder Survival,Survival Welder
+mtgtop8,Recur - Survival,Survival Recurring
+mtgtop8,Recsur,Survival Recurring
+mtgtop8,Oppo Survival,Survival Tradewind
+mtgtop8,Survival Opposition,Survival Tradewind
+mtgtop8,Survival Oppalescence,Survival Tradewind
+mtgtop8,Survival,Survival - Other
+mtgtop8,Rg Survival,Survival RG
+mtgtop8,Zoorvival,Survival RG
+mtgtop8,Angry Intruder Survival,Survival - Other
+mtgtop8,Zombie Infestation Aggro,Survival Infestation
+mtgtop8,RG Aggro,Zoo
+mtgtop8,Rg Mongrel,Zoo
+mtgtop8,Rg Goblin,Goblins
+mtgtop8,Rb Goblins,Goblins
+mtgtop8,Mono-red Goblins,Goblins
+mtgtop8,Mono R Goblins,Goblins
+mtgtop8,UG Madness,Madness
+mtgtop8,UG Survival Madness,Madness
+mtgtop8,Maddnes,Madness
+mtgtop8,GW Tireless Tribe,Madness Tribe
+mtgtop8,Ill-Gotten Gains,Iggy Pop
+mtgtop8,en-Kor Life,Life
+mtgtop8,En Kor Life,Life
+mtgtop8,Nether - Contamination,Contamination
+mtgtop8,Nether Contamination,Contamination
+mtgtop8,Fires of Yavimaya,Fires
+mtgtop8,Rector Pattern,Pattern Combo
+mtgtop8,Pattern Rector,Pattern Combo
+mtgtop8,Rector Control,Rector Decree
+mtgtop8,U-drake,Drake Combo
+mtgtop8,Mono Blue Dream Halls,Dream Halls
+mtgtop8,Mono Blue Storm,Storm
+mtgtop8,Mono Blue Control,Mono Blue
+mtgtop8,Monoblue Dreadnought,Stiflenought
+mtgtop8,Dreadnought,Stiflenought
+mtgtop8,Guided Dreadnought,Stiflenought
+mtgtop8,Stiflebounce,Stiflenought
+mtgtop8,Trix - Illusions Donate,Trix
+mtgtop8,Mono U Illusions  Donate,Trix
+mtgtop8,Covetous Wildfire,Red Control
+mtgtop8,Stompy,Mono Green
+mtgtop8,Big Mono Green,Mono Green
+mtgtop8,Natural Elves,Elves
+mtgtop8,Surviveless Elves,Elves
+mtgtop8,Simic Aluren,Aluren
+mtgtop8,Balancing Act,Balancing Tings
+mtgtop8,Angel's Bane,BW Control
+mtgtop8,(alberto) Stasi,Stasis
+tcdecks,Lands,Turbo Lands
+mtgtop8,Blue Tide,Tide Control
+mtgtop8,Mono U Tide,Tide Control
+mtgtop8,Ur Tide,Tide Control
+mtgtop8,Uw Tidestill,Tide UW
+mtgtop8,Uw Tide Control,Tide UW
+mtgtop8,Taxless Parfait,Parfait
+mtgtop8,The Solution (UW/UWR),The Solution
+mtgtop8,UB Zombie Infestation Control,Zombie Infestation
+mtgtop8,Rg Goblins,Goblins
+mtgtop8,Draco Explosion,Draco Blast
+mtgtop8,UW Tron,Tron
+mtgtop8,UWG Blessing Control,UWG Control
+mtgtop8,Ub Psychatog,Psychatog
+mtgtop8,Mono Black Reanimator,Reanimator
+mtgtop8,Tireless Tribe,Madness Tribe
+mtgtop8,Rg Zoo,Zoo
+mtgtop8,Angry Elves,Elves
+mtgtop8,BUG Control,UBG Control

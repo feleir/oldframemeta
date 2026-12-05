@@ -1,0 +1,28 @@
+{
+  "_comment": "Archetype and card slugs (scraper/metasql.py card_slugs writes card_keys.slug, which web/lib/queries cardBySlug reads): web/lib/slug.ts slugify and scraper/util.py slugify must give each name this slug. Read by web/lib/__tests__/slug.test.ts and scraper/tests/test_util.py; add a case here when changing either side.",
+  "cases": [
+    { "name": "Burn", "slug": "burn" },
+    { "name": "Full English Breakfast", "slug": "full-english-breakfast" },
+    { "name": "Gro-A-Tog", "slug": "gro-a-tog" },
+    { "name": "Survival - Other", "slug": "survival-other" },
+    { "name": "Mishra's Factory", "slug": "mishras-factory" },
+    { "name": "Man-o’-War", "slug": "man-o-war" },
+    { "name": "Jund’s Pile", "slug": "junds-pile" },
+    { "name": "Fire // Ice", "slug": "fire-ice" },
+    { "name": "4c Control", "slug": "4c-control" },
+    { "name": "Ernham Djinn's Pile", "slug": "ernham-djinns-pile" },
+    { "name": "Mono-Black Discard", "slug": "mono-black-discard" },
+    { "name": "Séance Déjà Vu", "slug": "seance-deja-vu" },
+    { "name": "Éclair  Burn!", "slug": "eclair-burn" },
+    { "name": "Æther Vial", "slug": "ther-vial" },
+    { "name": "  --The Rock-- ", "slug": "the-rock" },
+    { "name": "!!Stompy", "slug": "stompy" },
+    { "name": "Lim-Dûl's Vault", "slug": "lim-duls-vault" },
+    { "name": "Jötun Grunt", "slug": "jotun-grunt" },
+    { "name": "Ach! Hans, Run!", "slug": "ach-hans-run" },
+    { "name": "Will-o'-the-Wisp", "slug": "will-o-the-wisp" },
+    { "name": "Snow-Covered Island", "slug": "snow-covered-island" },
+    { "name": "Who // What // When // Where // Why", "slug": "who-what-when-where-why" },
+    { "name": "???", "slug": "" }
+  ]
+}

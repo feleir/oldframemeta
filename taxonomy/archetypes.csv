@@ -1,0 +1,105 @@
+archetype,macro,summary
+4c Control,control,
+Aluren,combo,"Blue-green combo: once Aluren is in play, Cavern Harpy and Raven Familiar loop for free to draw the whole deck and finish the game."
+Angry Ghoul,combo,
+Angry Hermit,combo,
+Astral Slide,control,
+Balancing Tings,control,
+Battle of Wits,combo,
+Broccoli Soup,midrange,
+Burn,aggro,"Mono-red aggro: Jackal Pup and Grim Lavamancer start the damage, cheap burn and Cursed Scroll keep it coming, Fireblast closes games."
+BW Control,control,"Black-white control: Duress, Gerrard's Verdict and Vindicate trade one for one, Wrath of God resets the board, Eternal Dragon and Exalted Angel win late."
+Cephalid Breakfast,combo,
+Clerics,aggro,
+Contamination,midrange,"Mono-black prison: Contamination, fed by Nether Spirit or Zombie Infestation tokens, makes every opposing land a Swamp while Mishra's Factory attacks."
+Dance Academy,combo,
+Deadguy Ale,midrange,"Black-white midrange: Dark Ritual into Hypnotic Specter, Duress and Gerrard's Verdict strip the hand, Vindicate answers anything, Exalted Angel wins late."
+Devourer Combo,combo,"Blue-red artifact combo: Ancient Tomb and Tinker find Phyrexian Devourer fast, then Altar of Dementia mills the opponent out or Fling finishes them."
+Domain,aggro,
+Doomsday,combo,
+Draco Blast,combo,
+Dragonstorm,combo,
+Drake Combo,combo,
+Dream Halls,combo,
+Dredgeless Dredge,combo,
+Elves,combo,"Mono-green elf swarm: Priest of Titania and Gaea's Cradle make huge mana, Wirewood Symbiote reuses it, and Survival of the Fittest fetches Deranged Hermit."
+Enchantress,combo,"Green-white enchantment engine: Argothian Enchantress and Enchantress's Presence draw a card per enchantment, Solitary Confinement locks the game, Opalescence turns the pile into attackers."
+False Cure,combo,
+Fires,aggro,
+Fluctuator,combo,
+Frenetic Encounter,combo,
+Full English Breakfast,midrange,"Multicolour Survival of the Fittest toolbox: Volrath's Shapeshifter becomes whatever was discarded, with Phyrexian Devourer and Triskelion as the kill."
+Gamekeeper,combo,
+Goblins,aggro,"Red tribal aggro: Goblin Lackey and Goblin Warchief flood the board, Goblin Ringleader refills the hand, Rishadan Port and Wasteland choke the opponent."
+Great Combo,combo,
+Gro-A-Tog,tempo,"Blue-based tempo: cheap cantrips and Gush grow Quirion Dryad every turn, Psychatog backs it up, Counterspell and Swords to Plowshares protect the lead."
+Iggy Pop,combo,"Blue-black storm combo: Dark Ritual, Cabal Ritual and Lion's Eye Diamond fuel Ill-Gotten Gains loops, then Brain Freeze mills the opponent's whole library."
+Landstill,control,"Blue-white control: Standstill freezes the game while Mishra's Factory and Faerie Conclave attack, backed by Counterspell, Swords to Plowshares and Decree of Justice."
+Life,combo,
+Machine Head,midrange,
+Madness,tempo,"Blue-green tempo: Wild Mongrel and Careful Study discard Basking Rootwalla and Arrogant Wurm for cheap, with Circular Logic and Daze as backup."
+Madness Tribe,combo,"Green-white aggro: Tireless Tribe and Wild Mongrel discard Basking Rootwalla and Arrogant Wurm for cheap, and Glory from the graveyard gives the team protection."
+Merfolks,aggro,
+Minotaurs,tempo,
+Mono Black,aggro,"Mono-black aggro: Dark Ritual powers out Hypnotic Specter, Duress and Cabal Therapy strip the hand, Smother clears blockers and Cursed Scroll finishes."
+Mono Black Control,control,
+Mono Blue,control,
+Mono Green,aggro,
+Mr T,midrange,
+MUD,midrange,"Artifact prison: Ancient Tomb powers out Tangle Wire, Winter Orb and Sphere of Resistance to lock the opponent, Karn, Silver Golem or Tinker wins."
+Nic Fit,midrange,
+Oath,combo,Green-white Oath of Druids deck: Wasteland and Cataclysm wreck the opponent's lands while Oath digs up a huge Terravore to finish.
+Oath Ponza,midrange,"Green land destruction: Wasteland, Winter's Grasp and Thermokarst cut the opponent off, Sphere of Resistance taxes what is left, Oath of Druids finds Terravore."
+Oath Spec,combo,
+Pandeburst,combo,
+Parallax Replenish,combo,"Blue-white combo: Attunement and Intuition fill the graveyard with Parallax Wave and Opalescence, then Replenish returns everything for a sudden kill."
+Parfait,control,
+Pattern Combo,combo,
+Pebbles,other,
+Pink Prison,control,
+Pit Rack,control,"Mono-black discard: Duress, Funeral Charm and Bottomless Pit empty the opponent's hand, then The Rack and Cursed Scroll punish them for it."
+Ponza,midrange,"Mono-red land destruction: Stone Rain, Pillage and Avalanche Riders keep the opponent off mana while Grim Lavamancer, Cursed Scroll and Lightning Bolt finish them."
+Pox,control,
+Psychatog,control,"Blue-black control: Counterspell, Foil and Duress hold the fort while Accumulated Knowledge and Gush fill the hand, then one swing from Psychatog ends it."
+Pyrostatic Oath,combo,
+Reanimator,combo,"Black reanimation combo: Putrid Imp discards Akroma, Angel of Wrath or Phantom Nishoba, then Reanimate or Exhume returns it in the first turns."
+Rebels,aggro,
+Rector Decree,combo,
+Red Control,control,
+Rogue,other,
+Slivers,aggro,
+Sneak Attack,combo,
+Stasis,control,"Mono-blue lock: Stasis stops everything untapping while Gush, Thwart and Forsaken City keep it going, and Black Vise punishes the frozen opponent."
+Stiflenought,tempo,"Mono-blue tempo: Stifle or Vision Charm keeps a one-mana Phyrexian Dreadnought on the table, then Counterspell and Daze protect it."
+Storm,combo,"Mono-blue storm combo: Helm of Awakening and Sapphire Medallion make spells cheap, Frantic Search and Meditate chain through the deck, Brain Freeze mills the opponent."
+Survival - Other,midrange,"Green Survival of the Fittest decks not in the other builds: Squee, Goblin Nabob feeds Survival every turn to find Deranged Hermit or Genesis."
+Survival Infestation,aggro,
+Survival Recurring,combo,"Black-green Survival of the Fittest and Recurring Nightmare: swap Wall of Blossoms and Squee, Goblin Nabob for Deranged Hermit or Bone Shredder again and again."
+Survival RG,midrange,
+Survival Tradewind,control,Blue-green Survival of the Fittest control: Tradewind Rider and Opposition tap or bounce whatever the opponent plays while Deranged Hermit squirrels take over.
+Survival Welder,combo,
+Tax Rack Aggro,aggro,
+Terrageddon,midrange,"Green-white land destruction: Mox Diamond speeds out Armageddon after Wasteland and Rishadan Port, then a huge Terravore or Call of the Herd finishes."
+The Rock,midrange,"Black-green midrange: Duress and Cabal Therapy pick the hand apart, Pernicious Deed sweeps the board, Ravenous Baloth and Treetop Village grind out the win."
+The Solution,midrange,
+Threshold,tempo,
+Tide Control,control,
+Tide UW,control,
+Tribal,other,
+Trix,combo,
+Tron,control,
+Turbo Lands,combo,
+Turtle Splash,combo,
+UBG Control,control,
+UR Control,control,
+UW Control,control,"Blue-white control without Standstill: Counterspell, Wrath of God and Swords to Plowshares answer everything, then Decree of Justice or Exalted Angel wins."
+UW Midrange,midrange,
+UWB Control,control,
+UWG Control,control,
+Wake Control,control,
+Welder Control,control,
+White Control,control,
+White Weenie,aggro,"Mono-white aggro: Savannah Lions, Soltari Priest and Silver Knight attack under Mother of Runes, Swords to Plowshares clears blockers, Exalted Angel finishes."
+Zombie Infestation,aggro,
+Zombies,aggro,
+Zoo,aggro,"Red-green aggro: Jackal Pup, Mogg Fanatic and Call of the Herd attack early while Lightning Bolt and Incinerate clear blockers or finish the opponent."

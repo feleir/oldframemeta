@@ -1,0 +1,54 @@
+# Type-check, lint and unit-test the site (including SQLite summary-parity tests); run the scraper's
+# unit tests. No browser here: the Playwright smoke test (web/scripts/smoke.cjs) needs a running site
+# with data.
+name: CI
+
+# Pull requests, and pushes to main (a branch with a PR would otherwise run twice).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    name: Web (tsc, lint, unit tests, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22 # the major of web/Dockerfile's NODE_IMAGE: bump them together
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      # Route types (LayoutProps, PageProps) are generated; tsc needs them without a full build.
+      - run: npx next typegen
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      # Build a small SQLite serving fixture (stdlib python3, no pip) so summary-parity.test.ts runs on every build.
+      - name: Build SQLite parity fixture
+        working-directory: .
+        run: python3 -m scraper.tests.parity_fixture /tmp/parity-meta
+      - run: npm test
+        env:
+          SUMMARY_PARITY_DIR: /tmp/parity-meta
+      - run: npm run build
+
+  scraper:
+    name: Scraper (unit tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12" # Dockerfile.refresh's PYTHON_IMAGE: bump them together
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m unittest discover -v scraper/tests

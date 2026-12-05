@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "hosers": [
+        [
+          "blue",
+          "Pyroblast"
+        ],
+        [
+          "nonbasic",
+          "Tsabo's Web"
+        ],
+        [
+          "red",
+          "Circle of Protection: Red"
+        ]
+      ],
+      "digest": "33c5bc1191d2f0cbb7e3a5e3d9c9b80d"
+    },
+    {
+      "hosers": [],
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+# Old Frame Meta website (https://oldframemeta.com; Fly app oldframemeta, oldframemeta.fly.dev redirects to it).
+# Reads local read-only SQLite databases in META_DIR (/data/meta), synced from Tigris S3 (lib/meta-sync.ts).
+# Deploy from repo root: scripts/fly-site-deploy.sh  (or from web/: fly deploy --remote-only)
+app = "oldframemeta"
+primary_region = "cdg"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3000"
+  # The public address (15 Nov 2026): share links, copied summaries, og:image URLs and the sitemap use it,
+  # and proxy.ts redirects www. and *.fly.dev to it (lib/canonical.ts). Fly holds certificates for both names.
+  SITE_URL = "https://oldframemeta.com"
+  # Warm-up after a start or data load (lib/warm.ts): ~64 pages, one at a time, at least 500 ms between renders,
+  # so every deploy no longer leaves the archetype pages cold for the first visitors.
+  PAGE_WARM_PAUSE_MS = "500"
+  # The page cache on disk (lib/page-disk.ts): kept pages survive a plain restart (a secret change, a machine
+  # restart, a crash). A deploy still starts cold (another build's pages are deleted). On the volume below;
+  # unset it to turn off.
+  PAGE_CACHE_DIR = "/data/page-cache"
+  # Directory holding the read-only serving SQLite databases (premodern.sqlite, oldschool.sqlite), synced from
+  # Tigris S3 by lib/meta-sync.ts. Stored on the /data volume alongside the page cache.
+  META_DIR = "/data/meta"
+  # Volume size (MB) fallback for /api/health's volume usage when statfsSync is unavailable (lib/health.ts);
+  # keep equal to the /data volume below.
+  META_VOLUME_MB = "2048"
+  # Matches the refresh job's deck cadence (scripts/fly-refresh-deploy.sh), so /api/health and the footer's
+  # stale-data banner alert past 2 * REFRESH_EVERY_DAYS.
+  REFRESH_EVERY_DAYS = "3"
+
+# The persistent volume at /data holds both /data/meta (the serving SQLite files synced from Tigris S3) and
+# /data/page-cache (PAGE_CACHE_DIR). The entrypoint (web/docker-entrypoint.sh) hands both directories to the
+# app user `node`. Losing the volume only costs a fresh download from Tigris and one cold start.
+[[mounts]]
+  source = "page_cache"
+  destination = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Always on (decided 31 Oct 2026): one machine never stops, so no 4 s cold start and the
+  # in-memory query cache stays warm.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 50
+    hard_limit = 100
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    path = "/api/health"
+    timeout = "5s"
+
+# shared-cpu-4x, 1 GB: holds Node + SQLite page cache + query LRU, with 2x the sustained shared-CPU baseline
+# of shared-cpu-2x (25% vs 12.5% of 1 core; 5 Dec 2026). One machine on purpose: two would split the in-memory
+# cache for the same total CPU.
+[[vm]]
+  size = "shared-cpu-4x"
+  memory = "1gb"

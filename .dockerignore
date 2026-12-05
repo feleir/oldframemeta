@@ -1,0 +1,10 @@
+# Build context for Dockerfile.refresh (the website has its own, web/.dockerignore).
+.git
+.github
+.claude
+web
+# …but the hosers the scraper shares with the site (scraper/metasql.py agg_hosers).
+!web/lib/hosers.json
+data
+docs
+**/__pycache__

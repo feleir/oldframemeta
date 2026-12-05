@@ -1,0 +1,951 @@
+@import "tailwindcss";
+
+/*
+ * "Almanac" design system (docs/design/REVIEW.md §4; README "Design system").
+ *
+ * Tokens: light on :root; dark under prefers-color-scheme unless the viewer picked light, and
+ * under [data-theme="dark"] (manual toggle, stored in localStorage "theme" and applied by an
+ * inline script in app/layout.tsx before first paint). Both dark blocks must stay identical.
+ * Old School pages (html[data-format="oldschool"]) grey every archetype colour: the pins in
+ * lib/archetype-colors.ts are Premodern's top 8.
+ *
+ * Tailwind utilities (mapped in @theme inline below): bg-bg, bg-surface, bg-sunken, text-ink,
+ * text-ink-2, text-muted, border-line, border-control (= border-line-strong), border-rule,
+ * text-up / text-down, bg-arch-0..8, bg-h0..h6, font-serif / font-sans / font-mono.
+ * The `dark:` variant follows the same rules as the tokens (system or manual); prefer tokens.
+ *
+ * Rules: paper and ink; colour only carries meaning (up/down significance, archetype identity,
+ * mana). The accent (felt green) appears only in the logo art and the active-nav marker; primary
+ * buttons are ink-filled. Links are ink and underlined. No hex values outside this file.
+ */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+}
+
+/* Metric-matched fallbacks: shown until the web fonts arrive (font-display: swap), sized so a
+   line of text keeps its width and height when the font swaps (no layout shift). Values come
+   from the woff2 files, as next/font computes them: size-adjust = average glyph width ratio
+   against the local font, ascent/descent divided by it. Several local() names cover Windows,
+   macOS (Arial, Times New Roman, Courier New) and Linux (Liberation, metric-compatible). */
+@font-face {
+  font-family: "Plex Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  font-weight: 100 500;
+  size-adjust: 101.13%;
+  ascent-override: 101.35%;
+  descent-override: 27.19%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 600 900;
+  size-adjust: 97.16%;
+  ascent-override: 105.5%;
+  descent-override: 28.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("Tinos Bold");
+  font-weight: 100 900;
+  size-adjust: 103.67%;
+  ascent-override: 70.9%;
+  descent-override: 25.56%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("Cousine");
+  font-weight: 100 900;
+  size-adjust: 99.98%;
+  ascent-override: 102.52%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light;
+  /* The sticky site header's height (app/layout.tsx: a 60 px row and its 1 px rule): what sticky bars sit under
+     (the archetype page's On this page bar, components/archetype/SectionNav.tsx). Theme-independent. */
+  --header-h: 61px;
+  /* Paper and ink */
+  --bg: #f5f1e8; /* page (paper) */
+  --surface: #fbf9f4; /* inputs, menus, popovers, sticky cells */
+  --surface-2: var(--surface);
+  --sunken: #ebe5d7; /* bar tracks, hover, selected-range band */
+  --ink: #1c1a16; /* text, heavy rules, selected segment */
+  --ink-2: #47423a; /* secondary text, chart lines, share bars */
+  --muted: #655e52; /* labels, provenance, flat changes (5.7:1 on paper) */
+  --faint: #a59a87; /* decorative only (ticks, empty marks), never text */
+  --line: #d9d1bf; /* hairlines */
+  --control: #8a8070; /* input and button borders (3.4:1, non-text) */
+  --line-strong: var(--control);
+  --rule: var(--ink); /* 2 px section rules */
+  --link: var(--ink); /* links are ink + underline */
+  --focus: #2456a6;
+  --accent: #1f5c47; /* felt green: logo art and the active-nav marker only */
+  --on-accent: #fbf9f4;
+  --brand: var(--accent);
+  /* Share significance only (never prices, never decoration) */
+  --up: #1d6a22;
+  --up-bg: #e4ecdc;
+  --down: #a3261c;
+  --down-bg: #f3e0d9;
+  --ban: #a3261c;
+  --band: #968566; /* 80%-of-lists range bands (graphic, 3:1) */
+  /* Pinned archetype colours (validated categorical palette) + neutral for the rest. */
+  --arch-0: #b9b8b1;
+  --arch-1: #2a78d6;
+  --arch-2: #eb6834;
+  --arch-3: #1baf7a;
+  --arch-4: #eda100;
+  --arch-5: #e87ba4;
+  --arch-6: #008300;
+  --arch-7: #6250d6;
+  --arch-8: #e34948;
+  /* Evolution table: ink density, about 10 L* apart (h0 gets a hairline edge); text flips at h4. */
+  --h0: #f0e7dd;
+  --h1: #d8cab9;
+  --h2: #bfae99;
+  --h3: #a39179;
+  --h4: #756653;
+  --h5: #55493c;
+  --h6: #372f26;
+  --h-ink-lo: var(--ink); /* text on h0..h3 */
+  --h-ink-hi: var(--surface); /* text on h4..h6 */
+  /* Mana symbols, as printed on cards (same in both themes). */
+  --mana-W: #f8f6d8;
+  --mana-U: #c1d7e9;
+  --mana-B: #bab1ab;
+  --mana-R: #e49977;
+  --mana-G: #a3c095;
+  --mana-C: #ccc2c0;
+  --pip-ink: #161513;
+  --pip-ring: rgb(0 0 0 / 0.25);
+  /* Logo art (components/site/Logo.tsx, lib/og.tsx; same as app/icon.svg), fixed in both themes. */
+  --logo-felt: #2f6b56;
+  --logo-felt-deep: #173a2f;
+  --logo-card: #f3ead2;
+  --logo-edge: #0e241d;
+  --logo-a: #2a78d6;
+  --logo-b: #eb6834;
+  --logo-c: #1baf7a;
+  /* Kept for older pages. */
+  --background: var(--bg);
+  --foreground: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #12110f;
+    --surface: #1a1916;
+    --sunken: #24221e;
+    --ink: #eee8da;
+    --ink-2: #cbc3b2;
+    --muted: #a0988a;
+    --faint: #6a6357;
+    --line: #34312b;
+    --control: #7a7264;
+    --focus: #7fb0ff;
+    --accent: #79c2a2;
+    --on-accent: #12110f;
+    --up: #7fcf72;
+    --up-bg: #1b2a18;
+    --down: #ff9488;
+    --down-bg: #34201c;
+    --ban: #ff9488;
+    --band: #7a6b52;
+    --arch-0: #4a4945;
+    --arch-1: #3987e5;
+    --arch-2: #d95926;
+    --arch-3: #199e70;
+    --arch-4: #c98500;
+    --arch-5: #d55181;
+    --arch-6: #008300;
+    --arch-7: #9085e9;
+    --arch-8: #e66767;
+    --h0: #24211e;
+    --h1: #3c3630;
+    --h2: #564c41;
+    --h3: #6e6151;
+    --h4: #a5937d;
+    --h5: #c5b39c;
+    --h6: #e3d5c1;
+    --h-ink-lo: var(--ink);
+    --h-ink-hi: var(--bg);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12110f;
+  --surface: #1a1916;
+  --sunken: #24221e;
+  --ink: #eee8da;
+  --ink-2: #cbc3b2;
+  --muted: #a0988a;
+  --faint: #6a6357;
+  --line: #34312b;
+  --control: #7a7264;
+  --focus: #7fb0ff;
+  --accent: #79c2a2;
+  --on-accent: #12110f;
+  --up: #7fcf72;
+  --up-bg: #1b2a18;
+  --down: #ff9488;
+  --down-bg: #34201c;
+  --ban: #ff9488;
+  --band: #7a6b52;
+  --arch-0: #4a4945;
+  --arch-1: #3987e5;
+  --arch-2: #d95926;
+  --arch-3: #199e70;
+  --arch-4: #c98500;
+  --arch-5: #d55181;
+  --arch-6: #008300;
+  --arch-7: #9085e9;
+  --arch-8: #e66767;
+  --h0: #24211e;
+  --h1: #3c3630;
+  --h2: #564c41;
+  --h3: #6e6151;
+  --h4: #a5937d;
+  --h5: #c5b39c;
+  --h6: #e3d5c1;
+  --h-ink-lo: var(--ink);
+  --h-ink-hi: var(--bg);
+}
+
+/* Old School: the pinned colours are Premodern's top 8, so every archetype is neutral there. */
+:root[data-format="oldschool"] {
+  --arch-1: var(--arch-0);
+  --arch-2: var(--arch-0);
+  --arch-3: var(--arch-0);
+  --arch-4: var(--arch-0);
+  --arch-5: var(--arch-0);
+  --arch-6: var(--arch-0);
+  --arch-7: var(--arch-0);
+  --arch-8: var(--arch-0);
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-sans), "Plex Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader Fallback", "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-plex-mono), "Plex Mono Fallback", ui-monospace, Menlo, monospace;
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-bg: var(--bg);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-control: var(--control);
+  --color-rule: var(--rule);
+  --color-link: var(--link);
+  --color-focus: var(--focus);
+  --color-up: var(--up);
+  --color-up-bg: var(--up-bg);
+  --color-down: var(--down);
+  --color-down-bg: var(--down-bg);
+  --color-ban: var(--ban);
+  --color-band: var(--band);
+  --color-arch-0: var(--arch-0);
+  --color-arch-1: var(--arch-1);
+  --color-arch-2: var(--arch-2);
+  --color-arch-3: var(--arch-3);
+  --color-arch-4: var(--arch-4);
+  --color-arch-5: var(--arch-5);
+  --color-arch-6: var(--arch-6);
+  --color-arch-7: var(--arch-7);
+  --color-arch-8: var(--arch-8);
+  --color-h0: var(--h0);
+  --color-h1: var(--h1);
+  --color-h2: var(--h2);
+  --color-h3: var(--h3);
+  --color-h4: var(--h4);
+  --color-h5: var(--h5);
+  --color-h6: var(--h6);
+  --color-h-ink-lo: var(--h-ink-lo);
+  --color-h-ink-hi: var(--h-ink-hi);
+}
+
+/* Type scale (README "Type"): text-label … text-title-lg set the font size only (line height and
+   tracking stay with the element). Prefer these to text-[Npx]; whole pixels, smallest 12 px. */
+@theme {
+  --text-label: 12px; /* column heads, chips, small print */
+  --text-small: 13px; /* notes under a table, meta lines, small controls */
+  --text-ui: 14px; /* controls, section notes, dense rows */
+  --text-body: 15px; /* body text (the html default) */
+  --text-lead: 17px; /* intro paragraphs (md and up) */
+  --text-subhead: 20px; /* small section titles */
+  --text-heading: 24px; /* section titles (phones) */
+  --text-heading-lg: 27px; /* section titles (md and up) */
+  --text-title: 32px; /* page titles (phones) */
+  --text-title-lg: 40px; /* page titles (md and up) */
+}
+
+/* Square-ish corners: radius 4 px on controls, never large rounded cards. */
+@theme {
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    font-variant-numeric: lining-nums;
+  }
+  /* Headings: Newsreader 600. Sizes stay with the page (utilities). */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  /* 2 px focus ring on every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  /* Prevent scroll chaining from any native modal <dialog> or its backdrop to the page underneath. */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 50;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 12px;
+    border: 1px solid var(--control);
+  }
+  .skip-link:focus {
+    left: 16px;
+  }
+
+  /* Links: ink + underline (never colour alone). In tables, name links stay clean and underline
+     on hover: the whole cell is the link, so it needs no marker. */
+  a.link {
+    color: var(--link);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+  a.link:hover {
+    text-decoration-color: currentColor;
+  }
+  td a.link,
+  th a.link {
+    text-decoration-line: none;
+  }
+  td a.link:hover,
+  th a.link:hover {
+    text-decoration-line: underline;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Section: a 2 px ink rule above, no box. Sub-blocks use a 1 px hairline (.panel-thin). */
+  .panel {
+    border-top: 2px solid var(--rule);
+    background: transparent;
+  }
+  .panel-thin {
+    border-top: 1px solid var(--line);
+  }
+
+  /* Labels: mono 12 px uppercase (column heads, kickers, small section titles). */
+  .micro {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.4;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  /* Provenance and dates: mono, sentence case. */
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* Native select with a token-coloured caret. */
+  .select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 36px;
+    padding: 0 28px 0 10px;
+    border: 1px solid var(--control);
+    border-radius: 4px;
+    font-size: 14px;
+    color: var(--ink);
+    background-color: var(--surface);
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position:
+      right 14px center,
+      right 9px center;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .select:hover {
+    background-color: var(--sunken);
+  }
+
+  /* Buttons: secondary outline; primary is ink-filled (never green); quiet is underlined text. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--control);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    background: var(--sunken);
+  }
+  /* The compact button beside other controls (40 px, 14 px text). */
+  .btn-sm {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: var(--text-ui);
+  }
+  .btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .btn-primary:hover {
+    background: var(--ink-2);
+  }
+
+  /* Change marks (components/ui/ChangeChip.tsx): shape + sign + colour, no pill. */
+  .chg {
+    position: relative; /* contains its sr-only text (no overflow out of scrolling tables) */
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .chg::before {
+    content: "";
+    display: inline-block;
+    flex: none;
+  }
+  .chg-up,
+  .chg-down {
+    font-weight: 600;
+  }
+  .chg-up {
+    color: var(--up);
+  }
+  .chg-down {
+    color: var(--down);
+  }
+  .chg-up::before {
+    border-left: 4.5px solid transparent;
+    border-right: 4.5px solid transparent;
+    border-bottom: 8px solid currentColor;
+  }
+  .chg-down::before {
+    border-left: 4.5px solid transparent;
+    border-right: 4.5px solid transparent;
+    border-top: 8px solid currentColor;
+  }
+  .chg-flat {
+    color: var(--muted);
+  }
+  .chg-flat::before {
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+  .chg-unit {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.9em;
+  }
+  /* A mark on its own (legends): <span class="chg chg-up" aria-hidden="true"></span>. */
+
+  /* Evolution table cells (components/charts/CardHeatmap.tsx): one class each instead of a dozen
+     utilities, repeated on hundreds of cells in both the HTML and the RSC payload. .heat-td is
+     every period cell; .heat-cell one with lists, its number a link that fills it. */
+  .heat-td {
+    height: 26px;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: calc(1 / 0.75);
+  }
+  .heat-cell {
+    border-radius: 3px;
+    padding: 0;
+  }
+  .heat-cell > a {
+    display: block;
+    height: 100%;
+    width: 100%;
+    line-height: 26px;
+    color: inherit;
+    text-decoration-line: none;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  @media (hover: hover) {
+    .heat-cell > a:hover {
+      outline: 2px solid var(--ink);
+    }
+  }
+  .heat-cell > a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 0;
+  }
+  /* h0 needs an edge against the paper. */
+  .heat-0 {
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  /* Months with too few lists: a dashed inner edge (fading the cell would drop text below 4.5:1). */
+  .heat-dim {
+    outline: 1px dashed currentColor;
+    outline-offset: -3px;
+  }
+}
+
+/* Sections are flush with the column: a .panel never takes side padding (unlayered, so it wins
+   over p-4 / px-* utilities). Inner content sets its own inset where it needs one. */
+.panel {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* SVG chart text: mono, muted. */
+.chart-axis {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--muted);
+}
+.chart-label {
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+/* A row that scrolls sideways (the archetype section bar, components/archetype/SectionLinks.tsx): the edge with more
+   beyond it fades out, so a cut-off row reads as scrollable. `data-fade` says which edge(s). */
+.edge-fade[data-fade="end"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.edge-fade[data-fade="start"] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
+}
+.edge-fade[data-fade="both"] {
+  mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+/* Touch screens: text fields and selects at 16 px. iOS Safari zooms the page into any focused field under 16 px
+   and leaves it zoomed (the selects were 14 px, the paste box 13.5 px, Add a card 15 px). Unlayered, so it wins
+   over text-[15px]-style utilities on the same element; mouse-driven screens keep the compact sizes. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* <details> without the default marker. */
+details.plain > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.plain > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .chg::before {
+    forced-color-adjust: none;
+    border-color: transparent;
+  }
+  .chg-up::before {
+    border-bottom-color: CanvasText;
+  }
+  .chg-down::before {
+    border-top-color: CanvasText;
+  }
+  .chg-flat::before {
+    background: CanvasText;
+  }
+}
+
+/* ---- Page pieces: data tables, the archetype page top, range strips, price moves (README
+   "Design system"). In the components layer, so utilities on the same element still win. ---- */
+@layer components {
+  /* Data table: 15 px tabular rows over hairlines, mono column heads over a 1 px ink rule, no
+     header band. Cells set their own padding. */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .data-table > thead th {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    white-space: nowrap;
+    padding-top: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: bottom;
+  }
+  .data-table > tbody > tr > * {
+    border-bottom: 1px solid var(--line);
+  }
+  .data-table > tbody > tr:hover {
+    background: color-mix(in srgb, var(--sunken) 60%, transparent);
+  }
+
+  /* Archetype page top: hero beside the key cards (`.arch-top-solo`: no key cards, one column). */
+  .arch-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "hero" "keys";
+    column-gap: 48px;
+    row-gap: 28px;
+  }
+  .arch-top > .arch-hero {
+    grid-area: hero;
+  }
+  .arch-top > .arch-keys {
+    grid-area: keys;
+  }
+  @media (min-width: 1024px) {
+    .arch-top {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      grid-template-areas: "hero keys";
+      align-items: start;
+    }
+    .arch-top.arch-top-solo {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "hero";
+    }
+  }
+
+  /* Secondary disclosure bars on the archetype page (native <details>, non-exclusive): chevron sits
+     immediately before the label for vertical scanning and rotates smoothly on open. */
+  .arch-fold {
+    border-top: 1px solid var(--line);
+  }
+  .arch-fold:last-of-type {
+    border-bottom: 1px solid var(--line);
+  }
+  .arch-fold > summary {
+    list-style: none;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.7rem 0;
+    cursor: pointer;
+  }
+  .arch-fold > summary::-webkit-details-marker {
+    display: none;
+  }
+  .arch-fold > summary::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    color: var(--muted);
+    transform: translateY(-1px) rotate(-45deg);
+    transition: transform 0.18s ease;
+  }
+  .arch-fold[open] > summary::before {
+    transform: translateY(-2px) rotate(45deg);
+    color: var(--ink);
+  }
+  .arch-fold > summary:hover {
+    color: var(--ink);
+  }
+  .arch-fold > summary:hover::before {
+    color: var(--ink);
+  }
+  .arch-fold::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+  .arch-fold:not([open])::details-content {
+    block-size: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .arch-fold::details-content {
+      transition: block-size 0.22s ease, content-visibility 0.22s ease;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  /* Archetype name block: the kicker over the name, the signature art crop beside the name on
+     phones and beside both from 768 px; `.arch-name-solo` without art. */
+  .arch-name {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "kicker kicker" "art name";
+    column-gap: 12px;
+    row-gap: 6px;
+    align-items: end;
+  }
+  .arch-name > .arch-name-art {
+    grid-area: art;
+    margin-bottom: 1px;
+  }
+  .arch-name > .kicker {
+    grid-area: kicker;
+  }
+  .arch-name > h1 {
+    grid-area: name;
+  }
+  .arch-name.arch-name-solo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "kicker" "name";
+  }
+  @media (min-width: 768px) {
+    .arch-name {
+      grid-template-areas: "art kicker" "art name";
+      column-gap: 16px;
+    }
+    .arch-name > .arch-name-art {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Ledger: an archetype's figures in ruled cells, 2 x 2 on phones, one row from 768 px
+     (`--ledger-cols`, default 4). */
+  .ledger {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 2px solid var(--rule);
+  }
+  .ledger > div {
+    min-width: 0;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .ledger > div:nth-child(2n) {
+    padding-left: 12px;
+    border-left: 1px solid var(--line);
+  }
+  @media (min-width: 768px) {
+    .ledger {
+      grid-template-columns: repeat(var(--ledger-cols, 4), minmax(0, 1fr));
+    }
+    .ledger > div,
+    .ledger > div:nth-child(2n) {
+      border-bottom: 0;
+      padding: 12px 14px;
+    }
+    .ledger > div + div {
+      border-left: 1px solid var(--line);
+    }
+    .ledger > div:first-child {
+      padding-left: 0;
+    }
+  }
+
+  /* Range strip (components/ui/RangeStrip.tsx): track, full range, 80% band, median tick and a
+     dashed budget line, on a shared scale. */
+  .strip {
+    position: relative;
+    height: 22px;
+  }
+  .strip > span {
+    position: absolute;
+  }
+  .strip-track {
+    left: 0;
+    right: 0;
+    top: 10px;
+    height: 2px;
+    background: var(--line);
+  }
+  .strip-full {
+    top: 10px;
+    height: 2px;
+    background: var(--control);
+  }
+  .strip-band {
+    top: 5px;
+    height: 12px;
+    background: var(--band);
+  }
+  .strip-over {
+    background: linear-gradient(90deg, var(--band) 70%, transparent);
+  }
+  .strip-median {
+    top: 0;
+    width: 3px;
+    height: 22px;
+    background: var(--ink);
+    box-shadow: 0 0 0 1px var(--bg);
+  }
+  .strip-line {
+    top: -2px;
+    bottom: -2px;
+    width: 0;
+    border-left: 1px dashed var(--ink-2);
+  }
+
+  /* Price moves (Budget, Prices to watch): neutral, never green or red (those mean share
+     significance). A triangle gives the direction; ink 600 from 3%, muted below. */
+  .pchg {
+    position: relative; /* contains its sr-only text */
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--muted);
+  }
+  .pchg::before {
+    content: "";
+    display: inline-block;
+    flex: none;
+  }
+  .pchg-big {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .pchg-rise::before {
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 7px solid currentColor;
+  }
+  .pchg-fall::before {
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 7px solid currentColor;
+  }
+  .pchg-same::before {
+    width: 6px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  /* Reading pages (Methodology, About): a measure of about 68 characters of running text
+     (Plex Sans averages about half an em per character). */
+  .measure {
+    max-width: 34em;
+  }
+
+  /* InfoTooltip (components/ui/InfoTooltip.tsx): top-layer native popover with progressive-enhanced
+     CSS Anchor Positioning; browsers without position-area fall back to JS viewport-clamped coordinates
+     (or UA centering if JS is absent). */
+  @supports (position-area: block-end) {
+    [popover].info-popover {
+      inset: auto;
+      margin: 4px 0;
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+    [popover].info-popover[data-align="start"] {
+      position-area: block-end span-inline-end;
+    }
+  }
+  @supports not selector(:popover-open) {
+    [popover].info-popover:not([data-open="true"]) {
+      display: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .pchg::before {
+    forced-color-adjust: none;
+  }
+  .pchg-rise::before {
+    border-bottom-color: CanvasText;
+  }
+  .pchg-fall::before {
+    border-top-color: CanvasText;
+  }
+  .pchg-same::before {
+    background: CanvasText;
+  }
+}

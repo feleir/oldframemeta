@@ -1,0 +1,12 @@
+# Refresh job image (app premodern-meta-refresh). There is no service here: the job runs as a
+# scheduled machine created by scripts/fly-refresh-deploy.sh, which builds with this file.
+# Each run scrapes into /data/premodern.sqlite, builds serving SQLite databases with
+# `python -m scraper metasql`, and uploads them + latest.json to Tigris S3 (META_UPLOAD = "1").
+app = "premodern-meta-refresh"
+primary_region = "cdg"
+
+[build]
+  dockerfile = "Dockerfile.refresh"
+
+[env]
+  META_UPLOAD = "1"
