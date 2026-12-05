@@ -94,6 +94,26 @@ export default async function SiteFooter({ format, currency }: { format: GameFor
                   Privacy
                 </Link>
               </li>
+              <li>
+                <a
+                  className={`link ${item}`}
+                  href="https://github.com/feleir/oldframemeta/releases/tag/data-latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Public dataset
+                </a>
+              </li>
+              <li>
+                <a
+                  className={`link ${item}`}
+                  href="https://github.com/feleir/oldframemeta"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </li>
             </ul>
           </div>
           <div>

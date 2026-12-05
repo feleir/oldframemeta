@@ -133,6 +133,35 @@ export default async function About() {
         </p>
       </Section>
 
+      <Section id="about-open" title="Open source and public dataset" size="flat" className="mt-8">
+        <p className="mt-2 text-[15px] leading-[1.6] text-ink-2">
+          The site, scraper, and archetype taxonomy are open source on{" "}
+          <a className="link" href="https://github.com/feleir/oldframemeta" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          . If you want to analyze the metagame without re-scraping upstream sites, you can download the latest
+          sanitized{" "}
+          <a
+            className="link"
+            href="https://github.com/feleir/oldframemeta/releases/tag/data-latest"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            SQLite and CSV dataset
+          </a>{" "}
+          (updated automatically every three days; player names and raw price feeds are omitted). See the{" "}
+          <a
+            className="link"
+            href="https://github.com/feleir/oldframemeta/blob/main/docs/DATASET.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            dataset schema and query guide
+          </a>{" "}
+          for table definitions and SQLite, DuckDB, and pandas examples.
+        </p>
+      </Section>
+
       <Section id="about-not" title="What it does not do" size="flat" className="mt-8">
         <p className="mt-2 text-[15px] leading-[1.6] text-ink-2">
           It doesn&apos;t replace its sources: every deck and event page links back to where it was published. There are
