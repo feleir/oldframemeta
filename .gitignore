@@ -1,5 +1,6 @@
 data/
 snapshots/
+docs/reports/
 .env
 .env.local
 __pycache__/
