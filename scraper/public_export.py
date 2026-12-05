@@ -116,7 +116,7 @@ def _create_table_sql(name, specs, pk=None, without_rowid=False):
 
 def _read_synced_at(src):
     if _table_exists(src, "sync_info"):
-        row = src.execute("SELECT synced_at FROM sync_info WHERE id = 1").fetchone()
+        row = src.execute("SELECT synced_at FROM sync_info LIMIT 1").fetchone()
         if row and row[0]:
             return str(row[0])
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -173,8 +173,8 @@ Each format (`premodern`, `oldschool`) is published as:
 - **`decks`**: anonymized tournament entries — **no player names** (`id`, `source`, `event_id`, `archetype`, `rank_text`, `rank_low`, `rank_high`, `url`, `has_list`, `archetype_id`, `variant`, `archetype_method`, `wins`, `losses`, `draws`, `in_field`, `lid`). Use `in_field = 1` for the deduplicated metagame field and `lid` when counting distinct decklists.
 - **`deck_cards`**: cards in each decklist (`deck_id`, `board` = `'main'`|`'side'`, `raw_name`, `qty`, `oracle_id`).
 - **`matches`**: round-by-round pairings where available (`id`, `event_id`, `round`, `round_label`, `table_no`, `deck_a`, `deck_b`, `winner`, `top_cut`).
-- **`points`** *(Old School)*: X-point list values (`card`, `oracle_id`, `points`).
-- **`card_totals`** *(Old School)*: event-level card totals (`event_id`, `raw_name`, `oracle_id`, `qty`, `decks`).
+- **`points`** *(Old School)*: X-point list values (`card`, `points`).
+- **`card_totals`** *(Old School)*: event-level card copy counts (`event_id`, `board`, `card`, `copies`).
 - **`field_decks`** *(SQL view)*: convenience join of `decks` (`in_field = 1`), `events`, and `archetypes`.
 
 ## Quick start
@@ -293,7 +293,12 @@ def export_format_db(src_path, dst_path, fmt, include_topdeck=False, exported_at
         if _table_exists(src, "events"):
             avail = _table_columns(src, "events")
             exprs = _select_exprs(avail, event_specs)
-            where = "" if include_topdeck or "source" not in avail else "WHERE COALESCE(source, '') != 'topdeck'"
+            conds = []
+            if not include_topdeck and "source" in avail:
+                conds.append("COALESCE(source, '') != 'topdeck'")
+            if "hidden" in avail:
+                conds.append("COALESCE(hidden, 0) = 0")
+            where = f"WHERE {' AND '.join(conds)}" if conds else ""
             rows = src.execute(f"SELECT {exprs} FROM events {where} ORDER BY id").fetchall()
             dst.executemany(f"INSERT INTO events VALUES ({', '.join(['?'] * len(event_specs))})", rows)
             included_event_ids = {r[0] for r in rows}
@@ -326,7 +331,12 @@ def export_format_db(src_path, dst_path, fmt, include_topdeck=False, exported_at
         if _table_exists(src, "decks") and included_event_ids:
             avail = _table_columns(src, "decks")
             exprs = _select_exprs(avail, deck_specs)
-            where = "" if include_topdeck or "source" not in avail else "WHERE COALESCE(source, '') != 'topdeck'"
+            conds = []
+            if not include_topdeck and "source" in avail:
+                conds.append("COALESCE(source, '') != 'topdeck'")
+            if "hidden" in avail:
+                conds.append("COALESCE(hidden, 0) = 0")
+            where = f"WHERE {' AND '.join(conds)}" if conds else ""
             cur = src.execute(f"SELECT {exprs} FROM decks {where} ORDER BY id")
             batch = []
             deck_count = 0
@@ -414,26 +424,25 @@ def export_format_db(src_path, dst_path, fmt, include_topdeck=False, exported_at
 
         # 9. Old School optional tables: points, card_totals
         if _table_exists(src, "points"):
-            pt_specs = [("card", "TEXT NOT NULL"), ("oracle_id", "TEXT"), ("points", "INTEGER NOT NULL")]
+            pt_specs = [("card", "TEXT NOT NULL"), ("points", "INTEGER NOT NULL")]
             dst.execute(_create_table_sql("points", pt_specs))
             exprs = _select_exprs(_table_columns(src, "points"), pt_specs)
             rows = src.execute(f"SELECT {exprs} FROM points").fetchall()
-            dst.executemany("INSERT INTO points VALUES (?, ?, ?)", rows)
+            dst.executemany("INSERT INTO points VALUES (?, ?)", rows)
             row_counts["points"] = len(rows)
 
         if _table_exists(src, "card_totals"):
             ct_specs = [
                 ("event_id", "INTEGER NOT NULL"),
-                ("raw_name", "TEXT NOT NULL"),
-                ("oracle_id", "TEXT"),
-                ("qty", "INTEGER"),
-                ("decks", "INTEGER"),
+                ("board", "TEXT NOT NULL"),
+                ("card", "TEXT NOT NULL"),
+                ("copies", "INTEGER NOT NULL"),
             ]
             dst.execute(_create_table_sql("card_totals", ct_specs))
             if included_event_ids:
                 exprs = _select_exprs(_table_columns(src, "card_totals"), ct_specs)
                 rows = [r for r in src.execute(f"SELECT {exprs} FROM card_totals") if r[0] in included_event_ids]
-                dst.executemany("INSERT INTO card_totals VALUES (?, ?, ?, ?, ?)", rows)
+                dst.executemany("INSERT INTO card_totals VALUES (?, ?, ?, ?)", rows)
                 row_counts["card_totals"] = len(rows)
             else:
                 row_counts["card_totals"] = 0

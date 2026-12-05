@@ -18,8 +18,8 @@ def _make_serving_db(path: Path, format_name="premodern"):
     con = sqlite3.connect(str(path))
     con.executescript(
         """
-        CREATE TABLE sync_info (id INTEGER PRIMARY KEY, synced_at TEXT);
-        INSERT INTO sync_info VALUES (1, '2026-12-05T07:40:16Z');
+        CREATE TABLE sync_info (synced_at TEXT);
+        INSERT INTO sync_info VALUES ('2026-12-05T07:40:16Z');
 
         CREATE TABLE archetypes (id INTEGER PRIMARY KEY, name TEXT NOT NULL, macro TEXT, summary TEXT);
         INSERT INTO archetypes VALUES (1, 'Burn', 'Aggro', 'Direct damage'), (2, 'Stiflenought', 'Combo', 'Dreadnought');
@@ -90,10 +90,10 @@ def _make_serving_db(path: Path, format_name="premodern"):
     if format_name == "oldschool":
         con.executescript(
             """
-            CREATE TABLE points (card TEXT NOT NULL, oracle_id TEXT, points INTEGER NOT NULL);
-            INSERT INTO points VALUES ('Ancestral Recall', 'oid-ar', 7);
-            CREATE TABLE card_totals (event_id INTEGER NOT NULL, raw_name TEXT NOT NULL, oracle_id TEXT, qty INTEGER, decks INTEGER);
-            INSERT INTO card_totals VALUES (10, 'Lightning Bolt', 'oid-bolt', 40, 10), (12, 'Lightning Bolt', 'oid-bolt', 20, 5);
+            CREATE TABLE points (card TEXT NOT NULL, points INTEGER NOT NULL);
+            INSERT INTO points VALUES ('Ancestral Recall', 7);
+            CREATE TABLE card_totals (event_id INTEGER NOT NULL, board TEXT NOT NULL, card TEXT NOT NULL, copies INTEGER NOT NULL);
+            INSERT INTO card_totals VALUES (10, 'main', 'Lightning Bolt', 40), (12, 'main', 'Lightning Bolt', 20);
             """
         )
     con.commit()

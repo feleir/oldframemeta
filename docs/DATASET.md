@@ -196,8 +196,8 @@ Round-by-round match pairings where available (e.g. MTGO Challenges; indexed on 
 | `top_cut` | `INTEGER` | `1` for elimination/top-cut rounds, `0` for Swiss |
 
 ### Old School–only tables (`oldschool.sqlite.gz`)
-- **`points`**: X-point list (`card TEXT`, `oracle_id TEXT`, `points INTEGER`).
-- **`card_totals`**: Event-level aggregated card counts reported by tcdecks (`event_id INTEGER`, `raw_name TEXT`, `oracle_id TEXT`, `qty INTEGER`, `decks INTEGER`).
+- **`points`**: X-point list (`card TEXT`, `points INTEGER`).
+- **`card_totals`**: Event-level aggregated card copy counts reported by tcdecks (`event_id INTEGER`, `board TEXT`, `card TEXT`, `copies INTEGER`).
 
 ### `field_decks` (SQL View)
 Convenience view pre-joining `decks` (`WHERE d.in_field = 1`), `events`, and `archetypes`:
