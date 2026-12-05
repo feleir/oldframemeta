@@ -1,6 +1,7 @@
 # Old Frame Meta (Premodern and Old School)
 
 A metagame site for Magic: The Gathering's Premodern and Old School formats. See
+[`docs/DATASET.md`](docs/DATASET.md) for the downloadable public dataset and full schema,
 [`docs/SOURCES.md`](docs/SOURCES.md) for what each data source provides and allows, and
 [`docs/README.md`](docs/README.md) for the documentation index.
 
@@ -137,9 +138,13 @@ python3 -m scraper.tests.parity_fixture /tmp/parity-meta
 cd web && META_DIR=/tmp/parity-meta npm run dev   # http://localhost:3000
 ```
 
-2. **Sanitized public dataset** (published to GitHub Releases or built locally from a working store via
-   `python -m scraper public-export`): download the published SQLite files into `data/meta/` and point
-   `META_DIR=../data/meta` at them.
+2. **Sanitized public dataset (for data analysis & research):** download the latest anonymized
+   SQLite / CSV archives from [GitHub Releases (`data-latest`)](https://github.com/feleir/oldframemeta/releases/tag/data-latest)
+   or build them locally from a working store via `python -m scraper public-export`. See
+   [`docs/DATASET.md`](docs/DATASET.md) for the complete schema, `in_field`/`lid` join rules, and
+   SQLite / DuckDB / pandas examples. *(The Next.js app in `web/` reads the full serving schema built
+   by `python -m scraper metasql`, so use `parity_fixture` above when running `web/` locally without
+   a full scrape.)*
 
 To rebuild serving databases from a working store (`data/premodern.sqlite`):
 
