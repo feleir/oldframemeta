@@ -107,12 +107,12 @@ test("pressureOf: normal -> elevated entry thresholds for each signal", () => {
 
   // Just below elevated thresholds stays normal
   assert.equal(pressureOf(metrics({ stealPct: 14.9 }), "normal"), "normal");
-  assert.equal(pressureOf(metrics({ memAvailShare: 0.181 }), "normal"), "normal");
+  assert.equal(pressureOf(metrics({ memAvailShare: 0.141 }), "normal"), "normal");
   assert.equal(pressureOf(metrics({ eventLoopP95Ms: 149.9 }), "normal"), "normal");
 
   // At exact elevated thresholds enters elevated
   assert.equal(pressureOf(metrics({ stealPct: 15 }), "normal"), "elevated");
-  assert.equal(pressureOf(metrics({ memAvailShare: 0.18 }), "normal"), "elevated");
+  assert.equal(pressureOf(metrics({ memAvailShare: 0.14 }), "normal"), "elevated");
   assert.equal(pressureOf(metrics({ eventLoopP95Ms: 150 }), "normal"), "elevated");
 });
 
@@ -120,8 +120,8 @@ test("pressureOf: elevated deadband prevents flapping and requires all clear con
   // Deadband values keep elevated even though they wouldn't trigger elevated from normal
   assert.equal(pressureOf(metrics({ stealPct: 12 }), "elevated"), "elevated");
   assert.equal(pressureOf(metrics({ stealPct: 8 }), "elevated"), "elevated");
-  assert.equal(pressureOf(metrics({ memAvailShare: 0.20 }), "elevated"), "elevated");
-  assert.equal(pressureOf(metrics({ memAvailShare: 0.22 }), "elevated"), "elevated");
+  assert.equal(pressureOf(metrics({ memAvailShare: 0.16 }), "elevated"), "elevated");
+  assert.equal(pressureOf(metrics({ memAvailShare: 0.18 }), "elevated"), "elevated");
   assert.equal(pressureOf(metrics({ eventLoopP95Ms: 100 }), "elevated"), "elevated");
   assert.equal(pressureOf(metrics({ eventLoopP95Ms: 75 }), "elevated"), "elevated");
 
@@ -133,7 +133,7 @@ test("pressureOf: elevated deadband prevents flapping and requires all clear con
 
   // All three strictly past clear thresholds -> normal
   assert.equal(
-    pressureOf(metrics({ stealPct: 7.9, memAvailShare: 0.221, eventLoopP95Ms: 74.9 }), "elevated"),
+    pressureOf(metrics({ stealPct: 7.9, memAvailShare: 0.181, eventLoopP95Ms: 74.9 }), "elevated"),
     "normal",
   );
 });
@@ -141,7 +141,7 @@ test("pressureOf: elevated deadband prevents flapping and requires all clear con
 test("pressureOf: direct normal -> shed and elevated -> shed entry thresholds", () => {
   for (const prev of ["normal", "elevated", "shed"] as const) {
     assert.equal(pressureOf(metrics({ stealPct: 35 }), prev), "shed");
-    assert.equal(pressureOf(metrics({ memAvailShare: 0.12 }), prev), "shed");
+    assert.equal(pressureOf(metrics({ memAvailShare: 0.09 }), prev), "shed");
     assert.equal(pressureOf(metrics({ eventLoopP95Ms: 500 }), prev), "shed");
   }
 });
@@ -150,14 +150,14 @@ test("pressureOf: shed deadband prevents flapping and requires all recovery cond
   // In shed deadband -> stay shed
   assert.equal(pressureOf(metrics({ stealPct: 25 }), "shed"), "shed");
   assert.equal(pressureOf(metrics({ stealPct: 20 }), "shed"), "shed");
-  assert.equal(pressureOf(metrics({ memAvailShare: 0.14 }), "shed"), "shed");
-  assert.equal(pressureOf(metrics({ memAvailShare: 0.16 }), "shed"), "shed");
+  assert.equal(pressureOf(metrics({ memAvailShare: 0.11 }), "shed"), "shed");
+  assert.equal(pressureOf(metrics({ memAvailShare: 0.13 }), "shed"), "shed");
   assert.equal(pressureOf(metrics({ eventLoopP95Ms: 300 }), "shed"), "shed");
   assert.equal(pressureOf(metrics({ eventLoopP95Ms: 250 }), "shed"), "shed");
 
   // Two recovered + one still blocking recovery -> stay shed
   assert.equal(
-    pressureOf(metrics({ stealPct: 5, memAvailShare: 0.15, eventLoopP95Ms: 10 }), "shed"),
+    pressureOf(metrics({ stealPct: 5, memAvailShare: 0.12, eventLoopP95Ms: 10 }), "shed"),
     "shed",
   );
   assert.equal(
@@ -192,13 +192,13 @@ test("pressureOf: shed -> elevated -> normal gradual recovery and direct shed ->
 
   // Shed recovering into elevated deadband (e.g. steal=12) lands in elevated rather than snapping to normal
   assert.equal(pressureOf(metrics({ stealPct: 12 }), "shed"), "elevated");
-  assert.equal(pressureOf(metrics({ memAvailShare: 0.20 }), "shed"), "elevated");
+  assert.equal(pressureOf(metrics({ memAvailShare: 0.16 }), "shed"), "elevated");
   assert.equal(pressureOf(metrics({ eventLoopP95Ms: 100 }), "shed"), "elevated");
 
   // Direct shed -> normal when all metrics drop completely past elevated-clear thresholds
   assert.equal(pressureOf(CALM, "shed"), "normal");
   assert.equal(
-    pressureOf(metrics({ stealPct: 7.9, memAvailShare: 0.221, eventLoopP95Ms: 74.9 }), "shed"),
+    pressureOf(metrics({ stealPct: 7.9, memAvailShare: 0.181, eventLoopP95Ms: 74.9 }), "shed"),
     "normal",
   );
 });

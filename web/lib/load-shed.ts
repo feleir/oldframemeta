@@ -91,17 +91,17 @@ export function parseMemAvailShare(raw: string): number | null {
 
 /**
  * Deterministic hysteresis state machine mapping load metrics and previous pressure to the next level:
- * - Enter "shed" from any state:   steal >= 35 || mem <= 0.12 || el >= 500
- * - Recover from "shed" only when: steal < 20  && mem > 0.16  && el < 250
- * - Enter "elevated" from "normal": steal >= 15 || mem <= 0.18 || el >= 150
- * - Clear "elevated" only when:    steal < 8   && mem > 0.22  && el < 75
+ * - Enter "shed" from any state:   steal >= 35 || mem <= 0.09 || el >= 500
+ * - Recover from "shed" only when: steal < 20  && mem > 0.13  && el < 250
+ * - Enter "elevated" from "normal": steal >= 15 || mem <= 0.14 || el >= 150
+ * - Clear "elevated" only when:    steal < 8   && mem > 0.18  && el < 75
  */
 export function pressureOf(m: LoadMetrics, prev: Pressure = "normal"): Pressure {
-  if (m.stealPct >= 35 || m.memAvailShare <= 0.12 || m.eventLoopP95Ms >= 500) return "shed";
-  const shedRecovered = m.stealPct < 20 && m.memAvailShare > 0.16 && m.eventLoopP95Ms < 250;
+  if (m.stealPct >= 35 || m.memAvailShare <= 0.09 || m.eventLoopP95Ms >= 500) return "shed";
+  const shedRecovered = m.stealPct < 20 && m.memAvailShare > 0.13 && m.eventLoopP95Ms < 250;
   if (prev === "shed" && !shedRecovered) return "shed";
-  if (m.stealPct >= 15 || m.memAvailShare <= 0.18 || m.eventLoopP95Ms >= 150) return "elevated";
-  const elevatedCleared = m.stealPct < 8 && m.memAvailShare > 0.22 && m.eventLoopP95Ms < 75;
+  if (m.stealPct >= 15 || m.memAvailShare <= 0.14 || m.eventLoopP95Ms >= 150) return "elevated";
+  const elevatedCleared = m.stealPct < 8 && m.memAvailShare > 0.18 && m.eventLoopP95Ms < 75;
   if (prev !== "normal" && !elevatedCleared) return "elevated";
   return "normal";
 }
