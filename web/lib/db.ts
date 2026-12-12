@@ -341,7 +341,9 @@ function runInWorker(fmt: GameFormat, filePath: string, stamp: string, sql: stri
 // are kept until `sync_info.synced_at` or the file inode/mtime changes (checked at most once a
 // minute on disk, once every 5 minutes against S3) or for 6 hours. Bounded by rows held in two
 // tiers (lib/result-lru.ts).
-const LIMITS: Limits = { smallRows: 2_000, smallCost: 25_000, bigCost: 60_000, maxResult: 60_000 };
+// Small-tier only: local read-only SQLite sits in Linux OS page cache (~1 ms reads), so holding big
+// multi-thousand-row results in V8 old-space bloats heap without saving network latency.
+const LIMITS: Limits = { smallRows: 2_000, smallCost: 10_000, bigCost: 0, maxResult: 2_000 };
 const CACHE_TTL_MS = 6 * 3600_000;
 const CHECK_MS = 60_000;
 const S3_CHECK_MS = 5 * 60_000;

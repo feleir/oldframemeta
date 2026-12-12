@@ -19,12 +19,12 @@ primary_region = "cdg"
   # restart, a crash). A deploy still starts cold (another build's pages are deleted). On the volume below;
   # unset it to turn off.
   PAGE_CACHE_DIR = "/data/page-cache"
-  # Memory tuning for the 1 GB VM: cap V8 old-space so GC runs before OS MemAvailable dips below health
-  # thresholds, keep 2 SQLite worker isolates (CPU averages ~1%, saving ~100 MB of duplicate V8/SQLite
-  # overhead), and bound compressed page buffers to 40 MB (warm-up is ~25 MB).
-  NODE_OPTIONS = "--max-old-space-size=320"
+  # Memory tuning for the 1 GB VM: cap V8 old-space so GC runs well before OS MemAvailable dips below
+  # health thresholds, keep 2 SQLite worker isolates (CPU averages ~1%), and bound compressed page
+  # buffers to 25 MB (covers the hot warmed routes without caching one-off long-tail bot churn).
+  NODE_OPTIONS = "--max-old-space-size=224"
   SQLITE_WORKERS = "2"
-  PAGE_CACHE_MB = "40"
+  PAGE_CACHE_MB = "25"
   # Directory holding the read-only serving SQLite databases (premodern.sqlite, oldschool.sqlite), synced from
   # Tigris S3 by lib/meta-sync.ts. Stored on the /data volume alongside the page cache.
   META_DIR = "/data/meta"

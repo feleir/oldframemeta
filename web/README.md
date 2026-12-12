@@ -50,7 +50,7 @@ served at once as stale and re-rendered in the background (at most `PAGE_CACHE_R
 warm-up included), replaced only by a clean 200 (an error keeps the stale copy), and served stale for at most
 `PAGE_CACHE_STALE_MIN` minutes (default 30; `lib/page-store.ts`, incident of 21 Nov 2026); `/api/*`, static files, non-200 answers, pages rendered while a
 query failed and requests with headers that change the rendering outside the key (a CSP nonce) are
-never kept. `PAGE_CACHE_MB` bounds it (compressed bytes, default 64, production `fly.toml` 40, and `PAGE_CACHE_ENTRIES` pages, default 4000; the warm-up's 455 pages of both
+never kept. `PAGE_CACHE_MB` bounds it (compressed bytes, default 64, production `fly.toml` 25, and `PAGE_CACHE_ENTRIES` pages, default 4000; the warm-up's 455 pages of both
 formats take about 25 MB), `PAGE_CACHE=0` turns it off. With `PAGE_CACHE_DIR` set (production: `/data/page-cache` on
 the `page_cache` volume, `fly.toml`) the kept pages also go to disk and survive a plain restart (a secret change, a
 machine restart, a crash; `lib/page-disk.ts`): at start they are read back before the first request and served as
@@ -91,7 +91,7 @@ Every answer carries security headers (`next.config.ts`): HSTS, `nosniff`, `Refe
 strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN` and a CSP without a nonce (`frame-ancestors
 'self'`, scripts and styles from the site with `'unsafe-inline'` for Next.js's inline bootstrap, images from
 Scryfall): a nonce would make every rendering differ, and the page cache skips such requests.
-Load notes (`lib/db.ts`): queries run in a `worker_threads` pool (`SQLITE_WORKERS`, default 4, production `fly.toml` 2 alongside `NODE_OPTIONS=--max-old-space-size=320` to keep comfortable RAM headroom on the 1 GB VM) against
+Load notes (`lib/db.ts`): queries run in a `worker_threads` pool (`SQLITE_WORKERS`, default 4, production `fly.toml` 2 alongside `NODE_OPTIONS=--max-old-space-size=224` to keep comfortable RAM headroom on the 1 GB VM) against
 read-only SQLite handles (`PRAGMA query_only = ON`, memory temp store, 3 MB page cache per worker, `mmap_size = 0`
 so Linux's OS page cache holds the DB files once in RAM), with a per-query watchdog (`DB_QUERY_TIMEOUT_MS`, 20 s)
 and in-memory result caching per data version (`lib/result-lru.ts`). Queries slower than `DB_SLOW_MS` (1 s) are
